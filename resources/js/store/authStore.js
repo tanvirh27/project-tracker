@@ -14,20 +14,26 @@ const useAuthStore = create((set) => ({
         }
     },
 
-    register: async (name, email, password, passwordConfirmation) => {
+    // Returns the name of the workspace joined via the invite, if any.
+    register: async (name, email, password, passwordConfirmation, inviteToken = null) => {
         await getCsrfCookie();
         const { data } = await api.post('/register', {
             name,
             email,
             password,
             password_confirmation: passwordConfirmation,
+            invite_token: inviteToken,
         });
-        set({ user: data });
+        const { joined_workspace: joined, ...user } = data;
+        set({ user });
+        return joined;
     },
 
-    login: async (email, password) => {
+    setUser: (user) => set({ user }),
+
+    login: async (email, password, remember = false) => {
         await getCsrfCookie();
-        const { data } = await api.post('/login', { email, password });
+        const { data } = await api.post('/login', { email, password, remember });
         set({ user: data });
     },
 

@@ -8,8 +8,8 @@ export default function ProtectedRoute({ children }) {
 
     if (loading) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-slate-950">
-                <span className="text-sm text-slate-500">Loading…</span>
+            <div className="flex min-h-screen items-center justify-center bg-surface">
+                <span className="text-sm text-ink-muted">Loading…</span>
             </div>
         );
     }

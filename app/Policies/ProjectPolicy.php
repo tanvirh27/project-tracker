@@ -14,7 +14,7 @@ class ProjectPolicy
 
     public function view(User $user, Project $project): bool
     {
-        return $user->id === $project->user_id;
+        return $project->accessFor($user) !== null;
     }
 
     public function create(User $user): bool
@@ -22,9 +22,16 @@ class ProjectPolicy
         return true;
     }
 
+    /** Change the project's own details (name, dates, status). */
     public function update(User $user, Project $project): bool
     {
-        return $user->id === $project->user_id;
+        return $project->canManage($user);
+    }
+
+    /** Add goals and work on them. */
+    public function contribute(User $user, Project $project): bool
+    {
+        return $project->canContribute($user);
     }
 
     public function delete(User $user, Project $project): bool

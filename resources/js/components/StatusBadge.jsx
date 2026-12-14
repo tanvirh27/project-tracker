@@ -1,20 +1,23 @@
 import React from 'react';
 
+// Le Kathuriya badge colours: completed = new (green), in progress = popular (orange),
+// overdue = sale (red), neutral states = tint.
 const styles = {
     // project statuses
-    active:      'bg-indigo-100 text-indigo-700 ring-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-500/20',
-    completed:   'bg-green-100  text-green-700  ring-green-200  dark:bg-green-500/10  dark:text-green-400  dark:ring-green-500/20',
-    archived:    'bg-slate-100  text-slate-600  ring-slate-200  dark:bg-slate-500/10  dark:text-slate-400  dark:ring-slate-500/20',
+    active:      'bg-brand text-on-brand',
+    completed:   'bg-new text-on-badge',
+    archived:    'bg-tint text-ink',
+    on_hold:     'bg-popular text-on-badge',
     // goal statuses
-    not_started: 'bg-slate-100  text-slate-600  ring-slate-200  dark:bg-slate-500/10  dark:text-slate-400  dark:ring-slate-500/20',
-    in_progress: 'bg-amber-100  text-amber-700  ring-amber-200  dark:bg-amber-500/10  dark:text-amber-400  dark:ring-amber-500/20',
-    overdue:     'bg-red-100    text-red-700    ring-red-200    dark:bg-red-500/10    dark:text-red-400    dark:ring-red-500/20',
+    not_started: 'bg-tint text-ink',
+    in_progress: 'bg-popular text-on-badge',
+    overdue:     'bg-sale text-on-sale font-semibold',
 };
 
 export default function StatusBadge({ status }) {
     const label = status.replace(/_/g, ' ');
     return (
-        <span className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ring-1 ring-inset ${styles[status] ?? 'bg-slate-100 text-slate-600 dark:bg-slate-500/10 dark:text-slate-400'}`}>
+        <span className={`inline-flex shrink-0 items-center rounded-pill px-3 py-1 text-xs font-semibold capitalize ${styles[status] ?? 'bg-tint text-ink'}`}>
             {label}
         </span>
     );

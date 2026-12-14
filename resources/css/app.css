@@ -3,9 +3,112 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Le Kathuriya design system tokens.
+ * Source: the "Le Kathuriya" design system (project/tokens.json).
+ * Light is the default; `.dark` on <html> switches to the "Campaign dark" theme.
+ * Use the semantic utilities (bg-surface, text-ink, …): they switch theme on their
+ * own, so no `dark:` variant is needed for these colours.
+ */
+:root {
+    --surface: #faf8f5;          /* page background: warm off-white */
+    --surface-raised: #ffffff;   /* cards, forms, panels */
+    --surface-sunk: #f6f3ed;     /* callouts, inputs, recessed bands */
+    --tint: #f1e6dc;             /* pale tan: icon circles, tracks, mats */
+    --ink: #252b37;              /* headings, nav, primary button */
+    --ink-muted: #717680;        /* body copy and captions */
+    --line: #e4e4e4;             /* hairlines, chip and input borders */
+    --brand: #d1a985;            /* logo tan: accents, progress, Buy Now */
+    --on-brand: #252b37;         /* text on brand */
+    --brand-deep: #b8875a;       /* hero tan, 40px+ bold only */
+    --sale: #f82c37;             /* sale / overdue badge */
+    --on-sale: #ffffff;
+    --popular: #fa9900;          /* popular / in-progress badge */
+    --new: #35c950;              /* new / completed badge */
+    --on-badge: #252b37;         /* text on popular and new */
+    --star: #fcba00;
+    --focus: #252b37;            /* focus ring */
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
+.dark {
+    --surface: #1c1918;
+    --surface-raised: #252b37;
+    --surface-sunk: #2e2926;
+    --tint: #3a322c;
+    --ink: #faf8f5;
+    --ink-muted: #b9b4ae;
+    --line: #4a4540;
+    --brand: #d1a985;
+    --on-brand: #1c1918;
+    --brand-deep: #d9b08a;
+    --focus: #faf8f5;
+}
+
+@theme inline {
+    --color-surface: var(--surface);
+    --color-surface-raised: var(--surface-raised);
+    --color-surface-sunk: var(--surface-sunk);
+    --color-tint: var(--tint);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-line: var(--line);
+    --color-brand: var(--brand);
+    --color-on-brand: var(--on-brand);
+    --color-brand-deep: var(--brand-deep);
+    --color-sale: var(--sale);
+    --color-on-sale: var(--on-sale);
+    --color-popular: var(--popular);
+    --color-new: var(--new);
+    --color-on-badge: var(--on-badge);
+    --color-star: var(--star);
+    --color-focus: var(--focus);
+}
+
+@theme {
+    --font-sans: 'Noto Sans', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Outfit', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-script: 'Great Vibes', cursive;
+
+    --radius-sm: 8px;    /* small tags */
+    --radius-md: 12px;   /* inputs, small cards */
+    --radius-lg: 24px;   /* cards, panels, modals */
+    --radius-pill: 999px;/* buttons, chips, badges */
+
+    --shadow-soft: 0 8px 24px rgba(37, 43, 55, 0.08);
+
+    /* Type scale, about one notch below Tailwind's defaults (in comments). */
+    --text-xs: 0.6875rem;   /* 11px (12) */
+    --text-sm: 0.8125rem;   /* 13px (14) */
+    --text-base: 0.9375rem; /* 15px (16) */
+    --text-lg: 1.0625rem;   /* 17px (18) */
+    --text-xl: 1.125rem;    /* 18px (20) */
+    --text-2xl: 1.3125rem;  /* 21px (24) */
+    --text-3xl: 1.625rem;   /* 26px (30) */
+    --text-4xl: 1.875rem;   /* 30px (36) */
+    --text-5xl: 2.5rem;     /* 40px (48) */
+    --text-6xl: 3.125rem;   /* 50px (60) */
+    --text-7xl: 3.75rem;    /* 60px (72) */
+}
+
+@layer base {
+    html {
+        background-color: var(--surface);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        color-scheme: light;
+    }
+    body {
+        font-size: var(--text-base);
+    }
+    html.dark {
+        color-scheme: dark;
+    }
+
+    /* 2px solid focus ring, 2px offset, on every interactive element */
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+    }
+}

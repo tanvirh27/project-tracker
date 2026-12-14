@@ -9,6 +9,7 @@ use App\Models\Goal;
 use App\Models\Project;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\DB;
 
 class GoalController extends Controller
 {
@@ -23,7 +24,7 @@ class GoalController extends Controller
 
     public function store(StoreGoalRequest $request, Project $project): GoalResource
     {
-        $this->authorize('update', $project);
+        $this->authorize('contribute', $project);
 
         $goal = $project->goals()->create($request->validated());
         $goal->load('tasks');
@@ -34,6 +35,36 @@ class GoalController extends Controller
     public function show(Goal $goal): GoalResource
     {
         $this->authorize('view', $goal);
+
+        $goal->load(['tasks.category', 'project.goals.tasks', 'project.members', 'project.user']);
+
+        return new GoalResource($goal);
+    }
+
+    /**
+     * Mark a goal as done. Goal status is derived from its tasks, so this
+     * completes every open task, or records one done task if it has none.
+     */
+    public function complete(Goal $goal): GoalResource
+    {
+        $this->authorize('update', $goal);
+
+        DB::transaction(function () use ($goal) {
+            if ($goal->tasks()->exists()) {
+                $goal->tasks()->where('is_done', false)->update([
+                    'is_done'      => true,
+                    'completed_at' => now(),
+                ]);
+            } else {
+                $goal->tasks()->create([
+                    'title'        => $goal->title,
+                    'deadline'     => $goal->deadline,
+                    'is_done'      => true,
+                    'completed_at' => now(),
+                    'order'        => 0,
+                ]);
+            }
+        });
 
         $goal->load('tasks');
 

@@ -9,6 +9,15 @@ const useProjectStore = create((set, get) => ({
     loading: false,
     error: null,
 
+    // Lightweight list for the sidebar; never touches `loading`/`error`.
+    navProjects: [],
+    loadNavProjects: async () => {
+        try {
+            const { data } = await api.get('/projects');
+            set({ navProjects: data.data });
+        } catch { /* sidebar is non-critical */ }
+    },
+
     // ── Projects ──────────────────────────────────────────────────────────────
     fetchProjects: async () => {
         set({ loading: true, error: null });
@@ -28,6 +37,13 @@ const useProjectStore = create((set, get) => ({
         } catch (err) {
             set({ loading: false, error: err.response?.data?.message ?? 'Failed to load project.' });
         }
+    },
+
+    // Re-reads the open project (fresh progress/statuses) without showing the loading state.
+    refreshProject: async (id) => {
+        const { data } = await api.get(`/projects/${id}`);
+        set({ currentProject: data.data });
+        return data.data;
     },
 
     createProject: async (payload) => {
@@ -85,6 +101,19 @@ const useProjectStore = create((set, get) => ({
         return updated;
     },
 
+    // Marks every task of the goal done (or records one done task), so the goal is completed.
+    completeGoal: async (goalId) => {
+        const { data } = await api.post(`/goals/${goalId}/complete`);
+        const updated = data.data;
+        set((s) => (s.currentProject ? {
+            currentProject: {
+                ...s.currentProject,
+                goals: s.currentProject.goals.map((g) => (g.id === goalId ? updated : g)),
+            },
+        } : {}));
+        return updated;
+    },
+
     deleteGoal: async (goalId) => {
         await api.delete(`/goals/${goalId}`);
         set((s) => {
@@ -109,11 +138,18 @@ const useProjectStore = create((set, get) => ({
         }
     },
 
+    // Re-reads the open goal (tasks + project context) without showing the loading state.
+    refreshGoal: async (id) => {
+        const { data } = await api.get(`/goals/${id}`);
+        set({ currentGoal: data.data });
+        return data.data;
+    },
+
     createTask: async (goalId, payload) => {
         const { data } = await api.post(`/goals/${goalId}/tasks`, payload);
         const task = data.data;
         set((s) => {
-            if (!s.currentGoal) return {};
+            if (!s.currentGoal || s.currentGoal.id !== task.goal_id) return {};
             return {
                 currentGoal: {
                     ...s.currentGoal,

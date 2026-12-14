@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,7 +13,11 @@ class Goal extends Model
     /** @use HasFactory<\Database\Factories\GoalFactory> */
     use HasFactory;
 
-    protected $fillable = ['project_id', 'title', 'description', 'start_date', 'deadline'];
+    public const PRIORITIES = ['low', 'medium', 'high'];
+
+    protected $fillable = ['project_id', 'title', 'description', 'start_date', 'deadline', 'priority', 'is_milestone'];
+
+    protected $attributes = ['priority' => 'medium', 'is_milestone' => false];
 
     protected $appends = ['progress', 'status'];
 
@@ -21,6 +26,7 @@ class Goal extends Model
         return [
             'start_date' => 'date',
             'deadline'   => 'date',
+            'is_milestone' => 'boolean',
         ];
     }
 
@@ -46,6 +52,24 @@ class Goal extends Model
         }
 
         return round($this->tasks->where('is_done', true)->count() / $total * 100, 1);
+    }
+
+    /**
+     * When the goal was completed: the moment its last task was done
+     * (falls back to the task's updated_at for older rows), or null if not completed.
+     */
+    public function completionDate(): ?CarbonImmutable
+    {
+        if ($this->status !== 'completed') {
+            return null;
+        }
+
+        $latest = $this->tasks
+            ->map(fn ($task) => $task->completed_at ?? $task->updated_at)
+            ->filter()
+            ->max();
+
+        return $latest ? CarbonImmutable::parse($latest) : null;
     }
 
     public function getStatusAttribute(): string

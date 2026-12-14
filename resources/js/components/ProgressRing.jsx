@@ -13,7 +13,7 @@ export default function ProgressRing({ value = 0, size = 160, strokeWidth = 12 }
                     cx={size / 2} cy={size / 2} r={radius}
                     fill="none"
                     strokeWidth={strokeWidth}
-                    className="stroke-slate-200 dark:stroke-slate-800"
+                    className="stroke-tint"
                 />
                 <circle
                     cx={size / 2} cy={size / 2} r={radius}
@@ -22,13 +22,13 @@ export default function ProgressRing({ value = 0, size = 160, strokeWidth = 12 }
                     strokeDasharray={circumference}
                     strokeDashoffset={offset}
                     strokeLinecap="round"
-                    className="stroke-indigo-500"
+                    className="stroke-brand"
                     style={{ transition: 'stroke-dashoffset 0.6s ease' }}
                 />
             </svg>
             <div className="absolute flex flex-col items-center justify-center">
-                <span className="text-3xl font-bold text-slate-900 dark:text-white">{clamped}%</span>
-                <span className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">avg progress</span>
+                <span className="font-display text-4xl font-light text-ink">{clamped}%</span>
+                <span className="mt-0.5 text-xs text-ink-muted">avg progress</span>
             </div>
         </div>
     );

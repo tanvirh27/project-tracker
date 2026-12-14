@@ -15,7 +15,8 @@ api.interceptors.response.use(
         if (
             error.response?.status === 401 &&
             !window.location.pathname.startsWith('/login') &&
-            !window.location.pathname.startsWith('/register')
+            !window.location.pathname.startsWith('/register') &&
+            !window.location.pathname.startsWith('/invite/') // public: guests read their invite here
         ) {
             window.location.href = '/login';
         }

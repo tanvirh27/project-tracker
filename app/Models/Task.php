@@ -11,10 +11,14 @@ class Task extends Model
     /** @use HasFactory<\Database\Factories\TaskFactory> */
     use HasFactory;
 
+    public const PRIORITIES = ['low', 'medium', 'high'];
+
     protected $fillable = [
         'goal_id', 'category_id', 'title', 'description',
-        'deadline', 'is_done', 'completed_at', 'order',
+        'deadline', 'estimate_minutes', 'priority', 'is_done', 'completed_at', 'order',
     ];
+
+    protected $attributes = ['priority' => 'medium'];
 
     protected function casts(): array
     {
@@ -22,6 +26,7 @@ class Task extends Model
             'deadline'     => 'date',
             'is_done'      => 'boolean',
             'completed_at' => 'datetime',
+            'estimate_minutes' => 'integer',
         ];
     }
 

@@ -16,6 +16,8 @@ class TaskResource extends JsonResource
             'title'        => $this->title,
             'description'  => $this->description,
             'deadline'     => $this->deadline?->toDateString(),
+            'estimate_minutes' => $this->estimate_minutes,
+            'priority'     => $this->priority,
             'is_done'      => $this->is_done,
             'completed_at' => $this->completed_at?->toDateTimeString(),
             'order'        => $this->order,

@@ -1,6 +1,7 @@
 import React from 'react';
 import CategoryChip from './CategoryChip';
 import useProjectStore from '../store/projectStore';
+import { confirm } from '../store/confirmStore';
 
 function formatDate(iso) {
     if (!iso) return '';
@@ -17,24 +18,23 @@ export default function TaskItem({ task, onEdit }) {
     const deleteTask = useProjectStore((s) => s.deleteTask);
     const overdue = isOverdue(task.deadline, task.is_done);
 
-    function handleDelete(e) {
+    async function handleDelete(e) {
         e.stopPropagation();
-        if (window.confirm(`Delete "${task.title}"?`)) {
-            deleteTask(task.id);
-        }
+        const ok = await confirm({ title: `Delete “${task.title}”?`, message: 'This task will be removed from the goal.', confirmLabel: 'Delete task', tone: 'danger' });
+        if (ok) deleteTask(task.id);
     }
 
     return (
-        <div className={`group flex items-start gap-3 rounded-lg p-3 transition hover:bg-slate-100/80 dark:hover:bg-slate-800/50 ${overdue ? 'ring-1 ring-red-200 dark:ring-red-500/20' : ''}`}>
+        <div className={`group flex items-start gap-3 rounded-md p-3 transition hover:bg-surface-sunk ${overdue ? 'ring-1 ring-red-200 dark:ring-red-500/20' : ''}`}>
             {/* checkbox */}
             <button
                 onClick={() => toggleTask(task.id)}
                 className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition ${
                     task.is_done
-                        ? 'border-green-500 bg-green-500 text-white'
+                        ? 'border-new bg-new text-on-badge'
                         : overdue
                         ? 'border-red-400 dark:border-red-500'
-                        : 'border-slate-300 hover:border-indigo-500 dark:border-slate-600 dark:hover:border-indigo-500'
+                        : 'border-ink-muted hover:border-brand'
                 }`}
             >
                 {task.is_done && (
@@ -46,15 +46,15 @@ export default function TaskItem({ task, onEdit }) {
 
             {/* content */}
             <div className="min-w-0 flex-1">
-                <p className={`text-sm leading-snug ${task.is_done ? 'text-slate-400 line-through dark:text-slate-500' : 'text-slate-900 dark:text-white'}`}>
+                <p className={`text-sm leading-snug ${task.is_done ? 'text-ink-muted line-through' : 'text-ink'}`}>
                     {task.title}
                 </p>
                 {task.description && (
-                    <p className="mt-0.5 text-xs text-slate-500 line-clamp-1">{task.description}</p>
+                    <p className="mt-0.5 text-xs text-ink-muted line-clamp-1">{task.description}</p>
                 )}
                 <div className="mt-1.5 flex flex-wrap items-center gap-2">
                     {task.category && <CategoryChip category={task.category} />}
-                    <span className={`text-xs ${overdue ? 'font-medium text-red-600 dark:text-red-400' : 'text-slate-500'}`}>
+                    <span className={`text-xs ${overdue ? 'font-medium text-red-600 dark:text-red-400' : 'text-ink-muted'}`}>
                         {overdue ? '⚠ ' : ''}{formatDate(task.deadline)}
                     </span>
                 </div>
@@ -64,7 +64,7 @@ export default function TaskItem({ task, onEdit }) {
             <div className="hidden shrink-0 items-center gap-1 group-hover:flex">
                 <button
                     onClick={() => onEdit(task)}
-                    className="rounded p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-700 dark:hover:text-white"
+                    className="rounded-pill p-1 text-ink-muted hover:bg-tint hover:text-ink"
                     aria-label="Edit task"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
@@ -73,7 +73,7 @@ export default function TaskItem({ task, onEdit }) {
                 </button>
                 <button
                     onClick={handleDelete}
-                    className="rounded p-1 text-slate-400 hover:bg-slate-200 hover:text-red-500 dark:text-slate-500 dark:hover:bg-slate-700 dark:hover:text-red-400"
+                    className="rounded-pill p-1 text-ink-muted hover:bg-tint hover:text-red-500 dark:hover:text-red-400"
                     aria-label="Delete task"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">

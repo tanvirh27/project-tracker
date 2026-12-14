@@ -9,11 +9,11 @@ class TaskPolicy
 {
     public function update(User $user, Task $task): bool
     {
-        return $user->id === $task->goal->project->user_id;
+        return $task->goal->project->canContribute($user);
     }
 
     public function delete(User $user, Task $task): bool
     {
-        return $user->id === $task->goal->project->user_id;
+        return $task->goal->project->canContribute($user);
     }
 }

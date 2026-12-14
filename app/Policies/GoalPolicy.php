@@ -9,16 +9,16 @@ class GoalPolicy
 {
     public function view(User $user, Goal $goal): bool
     {
-        return $user->id === $goal->project->user_id;
+        return $goal->project->accessFor($user) !== null;
     }
 
     public function update(User $user, Goal $goal): bool
     {
-        return $user->id === $goal->project->user_id;
+        return $goal->project->canContribute($user);
     }
 
     public function delete(User $user, Goal $goal): bool
     {
-        return $user->id === $goal->project->user_id;
+        return $goal->project->canContribute($user);
     }
 }

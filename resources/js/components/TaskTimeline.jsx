@@ -9,7 +9,7 @@ export default function TaskTimeline({ tasks, onEdit }) {
     return (
         <div className="relative">
             {/* vertical line */}
-            <div className="absolute left-5.5 top-2 bottom-2 w-px bg-slate-200 dark:bg-slate-800" />
+            <div className="absolute left-5.5 top-2 bottom-2 w-px bg-line" />
 
             <div className="space-y-1">
                 {sorted.map((task) => {
@@ -18,12 +18,12 @@ export default function TaskTimeline({ tasks, onEdit }) {
                         <div key={task.id} className="flex items-start gap-3">
                             {/* timeline dot */}
                             <div className="relative z-10 mt-3.5 shrink-0">
-                                <div className={`h-2.5 w-2.5 rounded-full ring-2 ring-white dark:ring-slate-950 ${
+                                <div className={`h-2.5 w-2.5 rounded-full ring-2 ring-surface ${
                                     task.is_done
-                                        ? 'bg-green-500'
+                                        ? 'bg-new'
                                         : overdue
-                                        ? 'bg-red-500'
-                                        : 'bg-slate-300 dark:bg-slate-600'
+                                        ? 'bg-sale'
+                                        : 'bg-brand'
                                 }`} />
                             </div>
 

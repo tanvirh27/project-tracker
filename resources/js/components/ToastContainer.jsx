@@ -14,12 +14,12 @@ export default function ToastContainer() {
             {toasts.map((toast) => (
                 <div
                     key={toast.id}
-                    className={`flex items-start gap-3 rounded-xl px-4 py-3 text-sm shadow-xl ring-1 max-w-sm ${
+                    className={`flex items-start gap-3 rounded-lg px-4 py-3 text-sm shadow-soft ring-1 max-w-sm ${
                         toast.type === 'error'
                             ? 'bg-red-100 text-red-700 ring-red-200 dark:bg-red-950 dark:text-red-200 dark:ring-red-800/50'
                             : toast.type === 'success'
                             ? 'bg-green-100 text-green-700 ring-green-200 dark:bg-green-950 dark:text-green-200 dark:ring-green-800/50'
-                            : 'bg-slate-100 text-slate-700 ring-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700'
+                            : 'bg-surface-sunk text-ink ring-line'
                     }`}
                 >
                     <span className="flex-1 leading-snug">{toast.message}</span>
